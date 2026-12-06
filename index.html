@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SINC | Automatización, Instrumentación y Control Industrial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b192c;
+      --bg-dark-2: #11223a;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --text-light: #f8fafc;
+      --text-light-muted: #cbd5e1;
+      --accent: #00b4d8;
+      --accent-hover: #0096b4;
+      --border: #e2e8f0;
+      --border-dark: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(11, 25, 44, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-light);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-light-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-light-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #061322;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(0, 180, 216, 0.14), transparent 45%),
+                  linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+      color: var(--text-light);
+      padding: 88px 0 84px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-light-muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .hero-card img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 16px;
+      display: block;
+      border: 1px solid var(--border-dark);
+    }
+
+    .hero-card .caption {
+      font-size: 0.9rem;
+      color: var(--text-light-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Services */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-list li {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Team & Contact */
+    .dark-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .dark-section .section-header p {
+      color: var(--text-light-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      background-color: var(--bg-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .team-card h3 {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .team-card p {
+      color: var(--text-light-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .mail-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    footer {
+      background-color: #07111e;
+      color: var(--text-light-muted);
+      padding: 28px 0;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-4,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">
+        <img src="assets/logo-sinc.jpg" alt="Logo SINC" />
+        <div>
+          <span class="brand-name">SINC</span>
+          <span class="brand-sub">Ingeniería &amp; Automatización</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="#contacto" class="btn btn-primary">Contactar</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Región del Maule · Chile</span>
+          <h1>Automatización, instrumentación y control de procesos industriales.</h1>
+          <p>
+            Soluciones técnicas en medición de caudal, totalizado, monitoreo, transmisión de datos,
+            proyectos de automatización y mantenimiento para operación continua y confiable.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Solicitar evaluación</a>
+            <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/logo-sinc.jpg" alt="Sello SINC" />
+          <p class="caption">Precisión en señal, control en planta y respaldo de ingeniería en terreno.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Capacidades técnicas</span>
+          <h2>Servicios orientados a continuidad operacional</h2>
+          <p>
+            Integramos instrumentación en terreno, control automático y registro de variables
+            adaptados a los requerimientos reales de cada proceso.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <h3>Medición y Totalizado</h3>
+            <p>
+              Levantamiento, instalación y configuración de sistemas de medición de caudal y
+              contabilización de volúmenes con trazabilidad.
+            </p>
+            <ul class="tag-list">
+              <li>Medición de caudal</li>
+              <li>Totalizado</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Automatización y Control</h3>
+            <p>
+              Desarrollo e integración de lazos de control y proyectos de automatización de
+              procesos y máquinas industriales.
+            </p>
+            <ul class="tag-list">
+              <li>Control</li>
+              <li>Proyectos de automatización</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Monitoreo y Transmisión de Datos</h3>
+            <p>
+              Supervisión de variables críticas y enlace de información operativa para mejorar la
+              visibilidad y el diagnóstico.
+            </p>
+            <ul class="tag-list">
+              <li>Monitoreo</li>
+              <li>Transmisión de datos</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Servicios Industriales y Mantenimiento</h3>
+            <p>
+              Soporte técnico en terreno, mantenimiento y soluciones industriales variadas para
+              mantener equipos operando de forma segura.
+            </p>
+            <ul class="tag-list">
+              <li>Servicios industriales variados</li>
+              <li>Mantenimiento</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo" class="dark-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Respaldo profesional</span>
+          <h2>Ingeniería Civil Mecatrónica</h2>
+          <p>
+            Experiencia en automatización, control, innovación y ejecución de proyectos desde la
+            Región del Maule.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="team-card">
+            <h3>José</h3>
+            <div class="team-role">Ingeniero Civil Mecatrónico</div>
+            <p>
+              Enfoque en automatización, control de procesos, desarrollo de proyectos e innovación
+              aplicada a planta.
+            </p>
+            <a href="mailto:jose@sincingenieria.com" class="mail-link">jose@sincingenieria.com</a>
+          </div>
+
+          <div class="team-card">
+            <h3>Alberto</h3>
+            <div class="team-role">Ingeniero Civil Mecatrónico</div>
+            <p>
+              Enfoque en instrumentación, medición, integración de sistemas y soporte técnico en
+              operaciones industriales.
+            </p>
+            <a href="mailto:alberto@sincingenieria.com" class="mail-link">alberto@sincingenieria.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Contacto directo</span>
+          <h2>Conversemos sobre tu proceso o requerimiento</h2>
+          <p>
+            Escríbenos directamente a nuestros correos corporativos o revisa nuestras novedades en
+            Instagram para coordinar visitas técnicas y evaluaciones.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="mailto:jose@sincingenieria.com" class="btn btn-primary">Escribir a José</a>
+          <a href="mailto:alberto@sincingenieria.com" class="btn btn-outline" style="color: var(--text-dark); border-color: #cbd5e1;">Escribir a Alberto</a>
+          <a href="https://www.instagram.com/sinc_chile/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: var(--text-dark); border-color: #cbd5e1;">Instagram @sinc_chile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>SINC · Ingeniería y Automatización · Región del Maule, Chile</span>
+      <span>jose@sincingenieria.com · alberto@sincingenieria.com</span>
+    </div>
+  </footer>
+</body>
+</html>
