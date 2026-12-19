@@ -351,16 +351,156 @@
       gap: 16px;
     }
 
+    /* Responsive layout and accessible mobile navigation */
+    html {
+      scroll-padding-top: 88px;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      flex-shrink: 0;
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .brand,
+    .hero-grid > *,
+    .grid-4 > *,
+    .grid-2 > * {
+      min-width: 0;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .mail-link,
+    .footer-wrap span {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 1000px) {
+      .nav-wrap { gap: 12px; }
+      nav { gap: 16px; }
+      .brand-sub { font-size: 0.66rem; }
+      .hero-grid { gap: 26px; }
+    }
+
     @media (max-width: 860px) {
-      .hero-grid,
-      .grid-4,
-      .grid-2 {
-        grid-template-columns: 1fr;
+      .container { padding-inline: 20px; }
+
+      .nav-wrap {
+        height: auto;
+        min-height: 72px;
+        flex-wrap: wrap;
+        padding-block: 10px;
+        position: relative;
       }
 
+      .brand { flex: 1; }
+      .brand img { flex-shrink: 0; }
+      .nav-contact { display: none; }
+
+      /* Navigation remains usable even if JavaScript is unavailable. */
       nav {
-        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-block: 8px;
       }
+
+      nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 6px;
+      }
+
+      nav a:hover { background: rgba(255, 255, 255, 0.07); }
+
+      .js-menu .menu-toggle { display: inline-flex; }
+
+      .js-menu nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 20px;
+        right: 20px;
+        background: var(--bg-dark);
+        border: 1px solid var(--border-dark);
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        padding: 8px;
+      }
+
+      .js-menu nav.is-open { display: flex; }
+
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-4, .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 60px 0; }
+      .hero-card { padding: 22px; }
+      .hero-card img { width: 132px; height: 132px; }
+      .hero-card .caption { margin-bottom: 0; }
+      section { padding: 56px 0; }
+      .section-header { margin-bottom: 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding-inline: 16px; }
+      .nav-wrap { min-height: 64px; }
+      .brand { gap: 8px; }
+      .brand img { width: 38px; height: 38px; }
+      .brand-name { font-size: 1.1rem; }
+      .brand-sub { font-size: 0.58rem; line-height: 1.35; }
+      .js-menu nav { left: 16px; right: 16px; }
+
+      .hero { padding: 44px 0; }
+      .hero h1 {
+        font-size: clamp(1.8rem, 7.2vw, 2.4rem);
+        overflow-wrap: break-word;
+      }
+      .hero p { font-size: 1rem; }
+      .hero-grid { gap: 26px; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+      .btn { min-height: 44px; text-align: center; }
+      .grid-4, .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .card, .team-card { padding: 20px; }
+      section { padding: 44px 0; }
+      .section-header { margin-bottom: 24px; }
+      .footer-wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    @media (max-width: 360px) {
+      .brand-sub { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
@@ -374,12 +514,18 @@
           <span class="brand-sub">Automatización · Control · Mantenimiento</span>
         </div>
       </a>
-      <nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span>Menú</span>
+      </button>
+      <nav id="main-nav" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#equipo">Equipo</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <a href="#contacto" class="btn btn-primary">Contactar</a>
+      <a href="#contacto" class="btn btn-primary nav-contact">Contactar</a>
     </div>
   </header>
 
@@ -530,5 +676,36 @@
       <span>jose@sincingenieria.com · alberto@sincingenieria.com</span>
     </div>
   </footer>
+  <script>
+    (() => {
+      const header = document.querySelector('.nav-wrap');
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('main-nav');
+      const mobile = window.matchMedia('(max-width: 860px)');
+
+      function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+
+      header.classList.add('js-menu');
+      toggle.addEventListener('click', () => {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a') && mobile.matches) setOpen(false);
+      });
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      mobile.addEventListener('change', () => setOpen(false));
+    })();
+  </script>
 </body>
 </html>
