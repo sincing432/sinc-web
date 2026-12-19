@@ -3,205 +3,532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SINC — Precisión que impulsa.</title>
+  <title>SINC | Automatización, Instrumentación y Mantenimiento Industrial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07131f;
-      --surface: #0e2033;
-      --text: #f3f7fb;
-      --muted: #b6c6d6;
-      --cyan: #22d3ee;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg-dark: #0b192c;
+      --bg-dark-2: #11223a;
+      --bg-light: #f8fafc;
+      --surface: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --text-light: #f8fafc;
+      --text-light-muted: #cbd5e1;
+      --accent: #00b4d8;
+      --accent-hover: #0096b4;
+      --border: #e2e8f0;
+      --border-dark: rgba(255, 255, 255, 0.12);
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      overflow-x: hidden;
     }
 
-    .wrap {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: clamp(1.25rem, 4vw, 3rem);
+    html {
+      scroll-behavior: smooth;
     }
 
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: clamp(1.5rem, 5vw, 3rem);
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 1rem;
-    }
-
-    .logo-img {
-      height: clamp(36px, 7vw, 52px);
-      width: auto;
-      max-width: 180px;
-      border-radius: 8px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--cyan);
-      display: inline-block;
-    }
-
-    h1 {
-      margin: 1rem 0 0.75rem;
-      font-size: clamp(2rem, 7vw, 3.5rem);
-      line-height: 1.08;
+    h1, h2, h3, .brand-name {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
       letter-spacing: -0.02em;
     }
 
-    .caption {
-      margin: 0 0 1.75rem;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 3.2vw, 1.3rem);
-      line-height: 1.45;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.75rem;
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(11, 25, 44, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-light);
     }
 
-    .card h2 {
-      margin: 0 0 0.35rem;
-      font-size: 1rem;
-      color: var(--cyan);
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .actions {
+    .nav-wrap {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-light-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-light-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 0.75rem 1.15rem;
-      border-radius: 10px;
-      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
-      flex: 1 1 200px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--cyan);
-      color: #05101a;
-      border-color: transparent;
+      background-color: var(--accent);
+      color: #061322;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(0, 180, 216, 0.14), transparent 45%),
+                  linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+      color: var(--text-light);
+      padding: 88px 0 84px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-light-muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .hero-card img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0 auto 16px;
+      display: block;
+      border: 1px solid var(--border-dark);
+    }
+
+    .hero-card .caption {
+      font-size: 0.9rem;
+      color: var(--text-light-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Services */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-list li {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    /* Team & Contact */
+    .dark-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .dark-section .section-header p {
+      color: var(--text-light-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      background-color: var(--bg-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .team-card h3 {
+      color: #ffffff;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .team-focus {
+      font-size: 0.94rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .team-edu {
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .mail-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
     }
 
     footer {
-      margin-top: 1.5rem;
+      background-color: #07111e;
+      color: var(--text-light-muted);
+      padding: 28px 0;
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      color: var(--muted);
-      font-size: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    footer a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        border-radius: 14px;
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-4,
+      .grid-2 {
+        grid-template-columns: 1fr;
       }
-      .actions {
-        flex-direction: column;
+
+      nav {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <div class="brand">
-        <img
-          class="logo-img"
-          src="assets/logo-sinc.jpg"
-          onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/sincing432/sinc-web/main/assets/logo-sinc.jpg';"
-          alt="Logo SINC"
-        />
-        <span><span class="dot"></span> SINC</span>
-      </div>
-      <h1>Precisión que impulsa.</h1>
-      <p class="caption">Ingeniería aplicada en terreno, control de procesos y continuidad operacional.</p>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">
+        <img src="assets/logo-sinc.jpg" alt="Logo SINC" />
+        <div>
+          <span class="brand-name">SINC</span>
+          <span class="brand-sub">Automatización · Control · Mantenimiento</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="#contacto" class="btn btn-primary">Contactar</a>
+    </div>
+  </header>
 
-      <div class="grid">
-        <article class="card">
-          <h2>Mantenimiento eléctrico</h2>
-          <p>Mantenimiento eléctrico industrial preventivo y correctivo.</p>
-        </article>
-        <article class="card">
-          <h2>Automatización y partida</h2>
-          <p>PLC, VDF y partida de motores y bombas.</p>
-        </article>
-        <article class="card">
-          <h2>Telemetría</h2>
-          <p>Instrumentación y monitoreo en planta.</p>
-        </article>
-      </div>
-
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:+56942759843">Llamar +569 42759843</a>
-        <a class="btn" href="https://wa.me/56942759843" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn" href="mailto:jose@sincingenieria.com">jose@sincingenieria.com</a>
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Región del Maule · Chile</span>
+          <h1>Automatización, instrumentación y mantenimiento industrial.</h1>
+          <p>
+            Soluciones en medición de caudal, totalizado, control, monitoreo, transmisión de datos,
+            proyectos de automatización y mantenimiento industrial —con foco especial en tableros
+            eléctricos/de control y equipos del rubro— para mantener la operación en marcha.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-primary">Solicitar evaluación</a>
+            <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/logo-sinc.jpg" alt="Sello SINC" />
+         <p class="caption">Precisión que impulsa.</p>
+        </div>
       </div>
     </section>
 
-    <footer>
-      <span>sincingenieria.com</span>
-      <a href="https://instagram.com/sinc_chile" target="_blank" rel="noopener">@sinc_chile</a>
-    </footer>
+    <section id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Alcance operativo</span>
+          <h2>Servicios en terreno, tableros y automatización</h2>
+          <p>
+            Intervención en equipos industriales, tableros y sistemas de medición y control
+            adaptados a las condiciones reales de cada planta o faena.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <h3>Mantenimiento Industrial y Tableros</h3>
+            <p>
+              Mantenimiento preventivo y correctivo en tableros de control y fuerza, junto con
+              intervención y soporte en equipos del rubro industrial.
+            </p>
+            <ul class="tag-list">
+              <li>Mantenimiento de tableros</li>
+              <li>Equipos del rubro</li>
+              <li>Servicios industriales</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Medición de Caudal y Totalizado</h3>
+            <p>
+              Instalación, puesta en marcha, calibración y configuración de sistemas de medición de
+              caudal y totalización de volúmenes.
+            </p>
+            <ul class="tag-list">
+              <li>Medición de caudal</li>
+              <li>Totalizado</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Automatización y Control</h3>
+            <p>
+              Ejecución de proyectos de automatización, programación de control, integración de
+              sensores y actualización de lógica operativa.
+            </p>
+            <ul class="tag-list">
+              <li>Control</li>
+              <li>Proyectos de automatización</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Monitoreo y Transmisión de Datos</h3>
+            <p>
+              Adquisición de señales, supervisión de variables de proceso y enlaces de transmisión
+              de datos para seguimiento y diagnóstico.
+            </p>
+            <ul class="tag-list">
+              <li>Monitoreo</li>
+              <li>Transmisión de datos</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo" class="dark-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Quiénes ejecutan</span>
+          <h2>Experiencia aplicada en planta, control y desarrollo</h2>
+          <p>
+            Trabajo directo en terreno e ingeniería desde la Región del Maule, combinando control
+            industrial y desarrollo electrónico.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="team-card">
+            <h3>José</h3>
+            <p class="team-focus">
+              Experiencia en PLC, electrocontrol, instrumentación de campo y comunicaciones
+              industriales.
+            </p>
+            <div class="team-edu">Ingeniero Civil Mecatrónico</div>
+            <a href="mailto:jose@sincingenieria.com" class="mail-link">jose@sincingenieria.com</a>
+          </div>
+
+          <div class="team-card">
+            <h3>Alberto</h3>
+            <p class="team-focus">
+              Desarrollo IoT, cultura maker, desarrollo electrónico e ingeniería conceptual y de
+              detalle.
+            </p>
+            <div class="team-edu">Ingeniero Civil Mecatrónico</div>
+            <a href="mailto:alberto@sincingenieria.com" class="mail-link">alberto@sincingenieria.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Contacto directo</span>
+          <h2>Coordinemos una revisión en terreno o cotización</h2>
+          <p>
+            Escríbenos directamente a nuestros correos o revisa nuestras publicaciones en Instagram
+            para coordinar visitas técnicas y levantamientos.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="mailto:jose@sincingenieria.com" class="btn btn-primary">Escribir a José</a>
+          <a href="mailto:alberto@sincingenieria.com" class="btn btn-outline" style="color: var(--text-dark); border-color: #cbd5e1;">Escribir a Alberto</a>
+          <a href="https://www.instagram.com/sinc_chile/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: var(--text-dark); border-color: #cbd5e1;">Instagram @sinc_chile</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>SINC · Región del Maule, Chile</span>
+      <span>jose@sincingenieria.com · alberto@sincingenieria.com</span>
+    </div>
+  </footer>
 </body>
 </html>
