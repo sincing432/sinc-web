@@ -502,6 +502,96 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
+    /* Fondo fotográfico: no modifica las imágenes originales. */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-slideshow {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--photo-position, center);
+      filter: var(--photo-filter, none);
+      opacity: 0;
+      transition: opacity 1.35s ease-in-out;
+    }
+
+    .hero-slide.is-active { opacity: 1; }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(11,25,44,.88) 0%, rgba(11,25,44,.78) 45%, rgba(11,25,44,.49) 100%),
+        linear-gradient(180deg, rgba(11,25,44,.15), rgba(11,25,44,.33));
+      pointer-events: none;
+    }
+
+    .hero-card {
+      background: rgba(11,25,44,.76);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .slideshow-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 22px;
+    }
+
+    .slideshow-controls[hidden] { display: none; }
+
+    .slideshow-controls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.38);
+      background: rgba(11,25,44,.8);
+      color: #fff;
+      font: 600 1.25rem 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    .slideshow-controls button:hover { background: #16334e; }
+    .slideshow-count {
+      min-width: 46px;
+      text-align: center;
+      color: #fff;
+      font-size: .85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 860px) {
+      .hero::before {
+        background: linear-gradient(180deg, rgba(11,25,44,.84), rgba(11,25,44,.63));
+      }
+      .hero-slide { object-position: var(--photo-mobile-position, center); }
+      .slideshow-controls { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -531,6 +621,14 @@
 
   <main>
     <section id="inicio" class="hero">
+      <div class="hero-slideshow" aria-hidden="true">
+        <img class="hero-slide is-active" src="assets/portada/programacion-plc-hmi.webp" alt="" style="--photo-position: center 54%; --photo-mobile-position: center 55%; --photo-filter: brightness(1.06) contrast(1.03) saturate(1.04);" fetchpriority="high" />
+        <img class="hero-slide" src="assets/portada/tablero-industrial.webp" alt="" style="--photo-position: center 48%; --photo-mobile-position: center 48%; --photo-filter: brightness(1.10) contrast(1.04) saturate(1.03);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/telemetria-solar.webp" alt="" style="--photo-position: center 54%; --photo-mobile-position: center 53%; --photo-filter: brightness(1.12) contrast(1.02) saturate(1.07);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/gabinete-telemetria.webp" alt="" style="--photo-position: center 57%; --photo-mobile-position: center 55%; --photo-filter: brightness(1.14) contrast(1.04) saturate(1.03);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/monitoreo-haiwell.webp" alt="" style="--photo-position: center 53%; --photo-mobile-position: center 52%; --photo-filter: brightness(1.20) contrast(1.05) saturate(1.04);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/control-hmi-delta.webp" alt="" style="--photo-position: center 52%; --photo-mobile-position: center 52%; --photo-filter: brightness(1.04) contrast(1.03) saturate(1.03);" decoding="async" />
+      </div>
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Región del Maule · Chile</span>
@@ -549,6 +647,12 @@
           <img src="assets/logo-sinc.jpg" alt="Sello SINC" />
          <p class="caption">Precisión que impulsa.</p>
         </div>
+      </div>
+      <div class="container slideshow-controls" hidden role="group" aria-label="Fotografías de proyectos">
+        <button type="button" id="photo-prev" aria-label="Fotografía anterior" title="Anterior">‹</button>
+        <button type="button" id="photo-play" aria-label="Pausar fotografías" title="Pausar"><span aria-hidden="true">Ⅱ</span></button>
+        <button type="button" id="photo-next" aria-label="Fotografía siguiente" title="Siguiente">›</button>
+        <span class="slideshow-count" id="photo-count" aria-live="off">1 / 6</span>
       </div>
     </section>
 
@@ -705,6 +809,71 @@
         }
       });
       mobile.addEventListener('change', () => setOpen(false));
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero');
+      const slides = [...hero.querySelectorAll('.hero-slide')];
+      const controls = hero.querySelector('.slideshow-controls');
+      const prev = document.getElementById('photo-prev');
+      const next = document.getElementById('photo-next');
+      const play = document.getElementById('photo-play');
+      const count = document.getElementById('photo-count');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let paused = reducedMotion.matches;
+      let timer = null;
+
+      function render() {
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+        count.textContent = (index + 1) + ' / ' + slides.length;
+      }
+
+      function updatePlay() {
+        const label = paused ? 'Reproducir fotografías' : 'Pausar fotografías';
+        play.setAttribute('aria-label', label);
+        play.title = label;
+        play.querySelector('span').textContent = paused ? '▶' : 'Ⅱ';
+      }
+
+      function schedule() {
+        clearInterval(timer);
+        timer = null;
+        if (!paused && !document.hidden) {
+          timer = setInterval(() => {
+            index = (index + 1) % slides.length;
+            render();
+          }, 6000);
+        }
+      }
+
+      function step(direction) {
+        index = (index + direction + slides.length) % slides.length;
+        render();
+        schedule();
+      }
+
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
+      play.addEventListener('click', () => {
+        paused = !paused;
+        updatePlay();
+        schedule();
+      });
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', event => {
+        if (event.matches) {
+          paused = true;
+          updatePlay();
+          schedule();
+        }
+      });
+      controls.hidden = false;
+      render();
+      updatePlay();
+      schedule();
     })();
   </script>
 </body>
