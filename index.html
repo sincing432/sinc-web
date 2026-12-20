@@ -519,12 +519,18 @@
 
     .hero-slide {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: var(--photo-position, center);
+      inset: auto;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       filter: var(--photo-filter, none);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
       opacity: 0;
       transition: opacity 1.35s ease-in-out;
     }
@@ -547,12 +553,45 @@
       border-color: rgba(255,255,255,.2);
     }
 
+    .slideshow-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 26px;
+    }
+
+    .slideshow-caption {
+      flex: 1;
+      min-width: 0;
+      max-width: 720px;
+      min-height: 82px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: rgba(11,25,44,.82);
+    }
+
+    .slideshow-caption h2 {
+      color: #fff;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.35;
+    }
+
+    .slideshow-caption p {
+      color: var(--text-light-muted);
+      font-size: .9rem;
+      line-height: 1.45;
+      margin: 4px 0 0;
+    }
+
     .slideshow-controls {
+      flex-shrink: 0;
       display: flex;
       gap: 8px;
       align-items: center;
       justify-content: flex-end;
-      margin-top: 22px;
+      margin-top: 0;
     }
 
     .slideshow-controls[hidden] { display: none; }
@@ -585,8 +624,13 @@
       .hero::before {
         background: linear-gradient(180deg, rgba(11,25,44,.84), rgba(11,25,44,.63));
       }
-      .hero-slide { object-position: var(--photo-mobile-position, center); }
+      .slideshow-footer { flex-direction: column; justify-content: center; gap: 14px; }
+      .slideshow-caption { width: 100%; max-width: none; min-height: 88px; }
       .slideshow-controls { justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      .slideshow-caption { min-height: 122px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -622,12 +666,12 @@
   <main>
     <section id="inicio" class="hero">
       <div class="hero-slideshow" aria-hidden="true">
-        <img class="hero-slide is-active" src="assets/portada/programacion-plc-hmi.webp" alt="" style="--photo-position: center 54%; --photo-mobile-position: center 55%; --photo-filter: brightness(1.06) contrast(1.03) saturate(1.04);" fetchpriority="high" />
-        <img class="hero-slide" src="assets/portada/tablero-industrial.webp" alt="" style="--photo-position: center 48%; --photo-mobile-position: center 48%; --photo-filter: brightness(1.10) contrast(1.04) saturate(1.03);" decoding="async" />
-        <img class="hero-slide" src="assets/portada/telemetria-solar.webp" alt="" style="--photo-position: center 54%; --photo-mobile-position: center 53%; --photo-filter: brightness(1.12) contrast(1.02) saturate(1.07);" decoding="async" />
-        <img class="hero-slide" src="assets/portada/gabinete-telemetria.webp" alt="" style="--photo-position: center 57%; --photo-mobile-position: center 55%; --photo-filter: brightness(1.14) contrast(1.04) saturate(1.03);" decoding="async" />
-        <img class="hero-slide" src="assets/portada/monitoreo-haiwell.webp" alt="" style="--photo-position: center 53%; --photo-mobile-position: center 52%; --photo-filter: brightness(1.20) contrast(1.05) saturate(1.04);" decoding="async" />
-        <img class="hero-slide" src="assets/portada/control-hmi-delta.webp" alt="" style="--photo-position: center 52%; --photo-mobile-position: center 52%; --photo-filter: brightness(1.04) contrast(1.03) saturate(1.03);" decoding="async" />
+        <img class="hero-slide is-active" src="assets/portada/programacion-plc-hmi.webp" alt="" data-title="Programación y migración de PLC y HMI multimarca" data-description="Desarrollo, actualización e integración de sistemas de control." style="--photo-filter: brightness(1.12) contrast(1.04) saturate(1.02);" fetchpriority="high" />
+        <img class="hero-slide" src="assets/portada/gabinete-telemetria.webp" alt="" data-title="Accionamiento inalámbrico a kilómetros" data-description="Control remoto de equipos mediante comunicaciones inalámbricas de largo alcance." style="--photo-filter: brightness(1.20) contrast(1.03) saturate(1.03);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/monitoreo-haiwell.webp" alt="" data-title="Cumplimiento DGA: monitoreo de extracciones efectivas" data-description="Soluciones de monitoreo para caudal y extracción efectiva de recursos hídricos." style="--photo-filter: brightness(1.26) contrast(1.03) saturate(1.03);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/control-hmi-delta.webp" alt="" data-title="Migraciones de maquinarias" data-description="Modernización de sistemas de automatización y control de máquinas." style="--photo-filter: brightness(1.08) contrast(1.03) saturate(1.01);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/telemetria-solar.webp" alt="" data-title="Sistemas fotovoltaicos (PV) off-grid" data-description="Alimentación autónoma para sistemas eléctricos y de comunicación." style="--photo-filter: brightness(1.18) contrast(1.04) saturate(1.08);" decoding="async" />
+        <img class="hero-slide" src="assets/portada/tablero-industrial.webp" alt="" data-title="Venta de equipos de automatización y control" data-description="Suministro de componentes para aplicaciones industriales." style="--photo-filter: brightness(1.15) contrast(1.05) saturate(1.03);" decoding="async" />
       </div>
       <div class="container hero-grid">
         <div>
@@ -648,11 +692,17 @@
          <p class="caption">Precisión que impulsa.</p>
         </div>
       </div>
-      <div class="container slideshow-controls" hidden role="group" aria-label="Fotografías de proyectos">
+      <div class="container slideshow-footer">
+        <div class="slideshow-caption" aria-live="off">
+          <h2 id="photo-title">Programación y migración de PLC y HMI multimarca</h2>
+          <p id="photo-description">Desarrollo, actualización e integración de sistemas de control.</p>
+        </div>
+        <div class="slideshow-controls" hidden role="group" aria-label="Fotografías de proyectos">
         <button type="button" id="photo-prev" aria-label="Fotografía anterior" title="Anterior">‹</button>
         <button type="button" id="photo-play" aria-label="Pausar fotografías" title="Pausar"><span aria-hidden="true">Ⅱ</span></button>
         <button type="button" id="photo-next" aria-label="Fotografía siguiente" title="Siguiente">›</button>
         <span class="slideshow-count" id="photo-count" aria-live="off">1 / 6</span>
+        </div>
       </div>
     </section>
 
@@ -821,6 +871,8 @@
       const next = document.getElementById('photo-next');
       const play = document.getElementById('photo-play');
       const count = document.getElementById('photo-count');
+      const title = document.getElementById('photo-title');
+      const description = document.getElementById('photo-description');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let index = 0;
       let paused = reducedMotion.matches;
@@ -829,6 +881,8 @@
       function render() {
         slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
         count.textContent = (index + 1) + ' / ' + slides.length;
+        title.textContent = slides[index].dataset.title;
+        description.textContent = slides[index].dataset.description;
       }
 
       function updatePlay() {
